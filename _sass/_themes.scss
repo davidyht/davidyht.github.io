@@ -11,6 +11,7 @@
   --global-text-color: #1c2531;
   --global-text-color-light: #526172;
   --global-theme-color: #155da6;
+  --intro-nav-color: #{$purple-color};
   --publication-link-color: var(--global-theme-color);
   --global-mono-accent-font: "Roboto Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
   --global-hover-color: var(--global-theme-color);
@@ -78,6 +79,12 @@
   }
 }
 
+body > header,
+.about-page .bio {
+  --global-theme-color: var(--intro-nav-color);
+  --global-hover-color: var(--intro-nav-color);
+}
+
 html[data-theme="dark"] {
   color-scheme: dark;
   --global-bg-color: #{$grey-color-dark};
@@ -85,6 +92,7 @@ html[data-theme="dark"] {
   --global-text-color: #{$grey-color-light};
   --global-text-color-light: #b1bdca;
   --global-theme-color: #80baff;
+  --intro-nav-color: #{$light-purple-color};
   --publication-link-color: var(--global-theme-color);
   --global-hover-color: var(--global-theme-color);
   --global-hover-text-color: #{$white-color};
