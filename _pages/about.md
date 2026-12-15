@@ -2,7 +2,7 @@
 layout: about
 title: About
 permalink: /
-subtitle: Master Student in Statistics @ UCLA
+subtitle: Master’s student in Statistics at UCLA
 profile:
   align: right
   image: self_pic.jpg

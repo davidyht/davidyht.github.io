@@ -15,43 +15,43 @@ layout: default
   </header>
 
   <article>
-    {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
+    <div class="about-intro{% if page.profile %} with-profile{% endif %}{% if page.profile.align == 'left' %} profile-left{% endif %}">
+      {% if page.profile %}
+        <div class="profile">
+          {% if page.profile.image %}
+            {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+            {% if page.profile.image_circular %}
+              {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
+            {% else %}
+              {% assign profile_image_class = 'img-fluid z-depth-1 rounded' %}
+            {% endif %}
+            {% assign sizes = '(min-width: 930px) 230px, (min-width: 740px) 25vw, 120px' %}
+            {%
+              include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=site.first_name
+              cache_bust=true
+            %}
           {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-            cache_bust=true
-          %}
-        {% endif %}
-        {% if page.typewriter %}
-          <div class="intro-typewriter" data-intro-editor>
-            <span
-              class="intro-input"
-              contenteditable="plaintext-only"
-              role="textbox"
-              aria-label="Edit animated status"
-              aria-multiline="true"
-              spellcheck="true"
-              >[Thinking...]</span
-            >
-          </div>
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
-        {% endif %}
-      </div>
-    {% endif %}
+          {% if page.typewriter %}
+            <div class="intro-typewriter" data-intro-editor>
+              <span
+                class="intro-input"
+                contenteditable="plaintext-only"
+                role="textbox"
+                aria-label="Edit animated status"
+                aria-multiline="true"
+                spellcheck="true"
+                >[Thinking...]</span
+              >
+            </div>
+          {% endif %}
+          {% if page.profile.more_info %}
+            <div class="more-info">{{ page.profile.more_info }}</div>
+          {% endif %}
+        </div>
+      {% endif %}
 
-    <div class="clearfix">{{ content }}</div>
+      <div class="bio">{{ content }}</div>
+    </div>
 
     <!-- News -->
     {% if page.announcements and page.announcements.enabled %}
@@ -102,7 +102,7 @@ layout: default
         <ul class="home-entries">
           {% for entry in page.teaching %}
             <li>
-              <strong class="home-entry-label">[{{ entry.term }}, {{ entry.role }}]</strong>
+              <span class="home-entry-label">{{ entry.term }} · {{ entry.role }}</span>
               <div>{{ entry.course }}: {{ entry.title }}, {{ entry.institution }}</div>
             </li>
           {% endfor %}
@@ -116,7 +116,7 @@ layout: default
         <ul class="home-entries">
           {% for entry in page.service %}
             <li>
-              <strong class="home-entry-label">[{{ entry.role }}]</strong>
+              <span class="home-entry-label">{{ entry.role }}</span>
               <div>{{ entry.venues }}</div>
             </li>
           {% endfor %}

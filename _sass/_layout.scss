@@ -49,13 +49,39 @@ body.sticky-bottom-footer {
   }
 }
 
-// TODO: redefine content layout.
+// Keep the portrait and publication details on the same right edge.
+$two-column-min: 740px;
+$detail-width: 25.56%;
 
-/******************************************************************************
- * Publications
- ******************************************************************************/
+.site-content {
+  margin-top: 38px;
 
-// TODO: redefine publications layout.
+  @media (width < $two-column-min) {
+    margin-top: 22px;
+    padding-inline: 20px;
+  }
+}
+
+@media (min-width: $two-column-min) {
+  .about-intro.with-profile,
+  .publication-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) $detail-width;
+    column-gap: 5.33%;
+  }
+
+  .about-intro.with-profile {
+    align-items: center;
+
+    &:not(.profile-left) .profile {
+      order: 1;
+    }
+
+    &.profile-left {
+      grid-template-columns: $detail-width minmax(0, 1fr);
+    }
+  }
+}
 
 /*****************************************************************************
 * Projects
