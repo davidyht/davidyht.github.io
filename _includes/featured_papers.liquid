@@ -1,3 +1,22 @@
 <div class="featured-papers publications" data-featured-papers>
   {% bibliography --group_by none --sort_by year,eprint --order descending %}
+  <div class="paper-stage" hidden>
+    <figure class="paper-figure">
+      <svg viewBox="0 0 360 180" role="img" xmlns="http://www.w3.org/2000/svg"></svg>
+      <figcaption>
+        <button type="button" data-play><i class="fa-solid" aria-hidden="true"></i></button>
+        <input type="range" min="0" max="1000" value="0" aria-label="Animation position">
+        <button type="button" data-expand aria-label="View larger illustration and explanation" title="View illustration and explanation">
+          Details <i class="fa-solid fa-expand" aria-hidden="true"></i>
+        </button>
+      </figcaption>
+    </figure>
+  </div>
+  <dialog class="paper-dialog" aria-labelledby="paper-dialog-title">
+    <div class="paper-dialog-heading">
+      <h3 id="paper-dialog-title"></h3>
+      <button type="button" aria-label="Close illustration" autofocus><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <p></p>
+  </dialog>
 </div>

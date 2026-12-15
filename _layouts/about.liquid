@@ -79,18 +79,18 @@ layout: default
 
     <!-- Featured papers -->
     {% if page.featured_papers %}
-      <section class="home-section featured-papers-block">
+      <section class="home-section featured-papers-block" id="featured-papers" aria-label="Featured papers">
         <h2>
           <a href="{{ '/research/' | relative_url }}" style="color: inherit">featured papers</a>
-          <button
-            type="button"
-            class="featured-papers-shuffle"
-            data-featured-papers-next
-            aria-label="Show next featured paper"
-            title="Show next featured paper"
-          >
-            <i class="fa-solid fa-shuffle" aria-hidden="true"></i>
-          </button>
+          <span class="paper-navigation" hidden>
+            <button type="button" data-featured-papers-prev aria-label="Previous featured paper" title="Previous paper">
+              <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+            </button>
+            <span class="sr-only" data-paper-announcement aria-live="polite" aria-atomic="true"></span>
+            <button type="button" data-featured-papers-next aria-label="Show next featured paper" title="Next paper">
+              <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            </button>
+          </span>
         </h2>
         {% include featured_papers.liquid %}
       </section>
